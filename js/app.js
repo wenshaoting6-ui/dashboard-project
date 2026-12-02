@@ -1,15 +1,9 @@
 import { initFranceWineMap, loadwinelayer, updateWineLayer } from './wine-map.js';
 
+const helpDialog = document.getElementById('infoPopup');
+const helpButton = document.getElementById('open-help');
+
 const map = initFranceWineMap('map');
-const popup = document.getElementById('infoPopup');
-const closeBtn = document.getElementById('closeBtn');
-
-if (closeBtn) {
-  closeBtn.addEventListener('click', () => {
-    popup?.classList.add('hidden');
-  });
-}
-
 loadwinelayer(map).then((layer) => {
   window.winelayer = layer;
   import('./ui.js').then((uiModule) => {
@@ -24,3 +18,9 @@ loadwinelayer(map).then((layer) => {
     }
   });
 });
+
+if (helpButton && typeof helpDialog?.showModal === 'function') {
+  helpButton.addEventListener('click', () => helpDialog.showModal());
+  helpDialog.addEventListener('close', () => helpButton.focus());
+  helpDialog.showModal();
+}

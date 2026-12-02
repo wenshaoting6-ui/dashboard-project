@@ -14,31 +14,68 @@
 
 <body>
     <header>
+      <div class="header-heading">
         <h1>France Wine Map</h1>
-        <p class="info">Explore the regions and appellations of French wine</p>
+        <button
+         type="button"
+         class="help-button" 
+         id="open-help"
+         aria-haspopup="dialog"
+         aria-controls="infoPopup"
+        >
+         Help
+        </button>
+      </div>
+      <p class="info">Explore the regions and appellations of French wine</p>
     </header>
 
-      <div id="infoPopup" class="popup">
-    <div class="popup-content">
-      <p>This dashboard helps you explore potential wine region based on your needs in food pairing and flavor preferences. Feel free to click based on type, pairing and flavors.</p>
-      <button id="closeBtn">Close</button>
-    </div>
-  </div>
+      <dialog 
+       id="infoPopup" 
+       class="help-dialog"
+       area-labelledby="help-title"
+       area-describedby="help-description">
+       <h2 id="help-title">How to use the map</h2>
+         <p id="help-description">
+          1. Based on your wine preferences, use the filters to select wine type, food pairing, and flavor. The map will update to show only the regions that match your criteria.<br>
+          2. Click on a region to see the appellations within that region. Each appellation will show its name, wine type, flavor, food pairings, and grape varieties. <br>
+          3. Go to your local wine store, pick the wine based on the appellation, and check the label for the grape varieties. If the label does not show the grape or application, check the back label or shelf tag for more information.
+        </p>
+        <section class="label-guide" aria-labelledby="label-guide-title">
+         <h3 id="label-guide-title">How to read a French wine label</h3>
+         <ol>
+           <li>
+             <strong>What is Appellation d'Origine Contrôlée (AOC)?</strong> 
+             Appellation d'Origine Contrôlée (AOC) is is the official French certification system that protects regional agricultural products.
+             Different AOC regions have different rules for what grapes can be used, how the wine is made, and how it is labeled.
+           </li>
+            <li>
+                <strong>Where could I find AOC and grape on a label?</strong>
+            </li>
+            </ol>
+            <figure class="label-figure">
+              <img src="./AOC.jpg" alt="Annotated Château Margaux wine label">
+              <figcaption class="label-caption">A wine label with AOC highlighted (source: Matt Miller)</figcaption>
+            </figure>
+         </section>
+         <form method="dialog">
+           <button type="submit" class="help-close">Close</button>
+         </form>
+     </dialog>
 
     <div class="selection-panel" id="filter-panel">
-      <h3>Filter by Wine Type</h3>
+      <h2>Filter by Wine Type</h2>
       <label><input type="checkbox" name="type" value="Red"> Red</label>
       <label><input type="checkbox" name="type" value="White"> White</label>
       <label><input type="checkbox" name="type" value="Rosé"> Rosé</label>
       <label><input type="checkbox" name="type" value="Sparkling"> Sparkling</label>
-      <h3>Filter by Food Pairing</h3>
+      <h2>Filter by Food Pairing</h2>
       <label><input type="checkbox" name="foodpair" value="cheese"> Cheese</label>
       <label><input type="checkbox" name="foodpair" value="seafood"> Seafood</label>
       <label><input type="checkbox" name="foodpair" value="white meat"> White Meat</label>
       <label><input type="checkbox" name="foodpair" value="red meat"> Red Meat</label>
       <label><input type="checkbox" name="foodpair" value="vegetables"> Vegetables</label>
       <label><input type="checkbox" name="foodpair" value="dessert"> Dessert</label>
-      <h3>Select a Flavor</h3>
+      <h2>Select a Flavor</h2>
       <div class="region-selector">
          <label for="flavor-select">Flavor:</label>
          <select id="flavor-select" name="flavor">
@@ -54,8 +91,16 @@
          <option value="pepper">Pepper</option>
          <option value="leather">Leather</option>
          <option value="mineral">Mineral</option>
+         <option value="lychee">Lychee</option>
+         <option value="Berry">Berry</option>
+         <option value="Flower">Flower</option>
+         <option value="Pear">Pear</option>
          </select>
       </div>
+      <div class="filter-results">
+       <p id="filter-status" role="status">Loading appellations…</p>
+       <button type="button" id="reset-filters" disabled>Reset filters</button>
+       </div>
     </div>
    
     <main>
